@@ -46,7 +46,7 @@ jobs:
           import tomllib
           from pathlib import Path
           version = tomllib.loads(Path('Cargo.toml').read_text())['workspace']['package']['version']
-          assert version == '0.18.0', version
+          assert version == '0.20.1', version
           packages = tomllib.loads(Path('Cargo.lock').read_text())['package']
           engine = [p for p in packages if p['name'] == 'filmcraft' or p['name'].startswith('filmcraft-')]
           assert engine and all(p['version'] == version for p in engine)
@@ -107,7 +107,7 @@ jobs:
       - name: Verify APK and checksum
         run: |
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging packaging/android/app/build/outputs/apk/debug/app-debug.apk > target/android-badging.txt
-          grep -F "package: name='io.github.itsnold.fcdroid' versionCode='2' versionName='0.1.1-alpha'" target/android-badging.txt
+          grep -F "package: name='io.github.itsnold.fcdroid' versionCode='3' versionName='0.20.1-android.0.1.2-alpha'" target/android-badging.txt
           grep -F "application-label:'FilmCraft'" target/android-badging.txt
           unzip -l packaging/android/app/build/outputs/apk/debug/app-debug.apk | grep 'assets/editor/filmcraft_web_bg.wasm'
           cd packaging/android/app/build/outputs/apk/debug
@@ -126,7 +126,7 @@ jobs:
         run: |
           apk=packaging/android/app/build/outputs/apk/release/app-release-unsigned.apk
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" > target/android-release-badging.txt
-          grep -F "package: name='io.github.itsnold.fcdroid' versionCode='2' versionName='0.1.1-alpha'" target/android-release-badging.txt
+          grep -F "package: name='io.github.itsnold.fcdroid' versionCode='3' versionName='0.20.1-android.0.1.2-alpha'" target/android-release-badging.txt
           grep -F "application-label:'FilmCraft'" target/android-release-badging.txt
           if grep -q 'application-debuggable' target/android-release-badging.txt; then echo 'Refusing debuggable release'; exit 1; fi
           unzip -l "$apk" | grep 'assets/editor/filmcraft_web_bg.wasm'
@@ -179,21 +179,21 @@ jobs:
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$key"
           tools="$ANDROID_HOME/build-tools/35.0.0"
           "$tools/zipalign" -p -f 4 candidate/app-release-unsigned.apk candidate/aligned.apk
-          "$tools/apksigner" sign --ks "$key" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out candidate/FilmCraft-Android-0.1.1-alpha.apk candidate/aligned.apk
-          "$tools/apksigner" verify --verbose --print-certs candidate/FilmCraft-Android-0.1.1-alpha.apk > candidate/signature.txt
+          "$tools/apksigner" sign --ks "$key" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out candidate/FilmCraft-0.20.1-android.0.1.2-alpha.apk candidate/aligned.apk
+          "$tools/apksigner" verify --verbose --print-certs candidate/FilmCraft-0.20.1-android.0.1.2-alpha.apk > candidate/signature.txt
           cat candidate/signature.txt
           grep -iF 'Signer #1 certificate SHA-256 digest: cd144e25c7f81c264c2e47035c4bc4f69f3520540957809b77d2ab3d4c232098' candidate/signature.txt
-          "$tools/aapt" dump badging candidate/FilmCraft-Android-0.1.1-alpha.apk > candidate/badging.txt
-          grep -F "package: name='io.github.itsnold.fcdroid' versionCode='2' versionName='0.1.1-alpha'" candidate/badging.txt
+          "$tools/aapt" dump badging candidate/FilmCraft-0.20.1-android.0.1.2-alpha.apk > candidate/badging.txt
+          grep -F "package: name='io.github.itsnold.fcdroid' versionCode='3' versionName='0.20.1-android.0.1.2-alpha'" candidate/badging.txt
           grep -F "application-label:'FilmCraft'" candidate/badging.txt
           if grep -q 'application-debuggable' candidate/badging.txt; then echo 'Refusing debuggable release'; exit 1; fi
           cd candidate
-          sha256sum FilmCraft-Android-0.1.1-alpha.apk > SHA256SUMS.txt
+          sha256sum FilmCraft-0.20.1-android.0.1.2-alpha.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: filmcraft-android-signed-release
           path: |
-            candidate/FilmCraft-Android-0.1.1-alpha.apk
+            candidate/FilmCraft-0.20.1-android.0.1.2-alpha.apk
             candidate/SHA256SUMS.txt
             candidate/signature.txt
           if-no-files-found: error

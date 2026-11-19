@@ -89,7 +89,7 @@ try {
   await until(dist ? "window.filmcraftLoad?.readyMs && document.documentElement.dataset.phoneLayout==='true'" : "window.ready", dist ? 180000 : 10000);
   assert.equal(await js("filmcraft.touchLayout().phonePanel"), "Program");
   if (dist) {
-    assert.equal(await js("filmcraft.info().version"), "0.18.0");
+    assert.equal(await js("filmcraft.info().version"), "0.20.1");
     await js("filmcraft.execute('file.openDemoProject',{})");
   }
   await js("[...document.querySelectorAll('#phone-nav button')].find(b=>b.textContent==='Timeline').click()");
