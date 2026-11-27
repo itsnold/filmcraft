@@ -38,8 +38,10 @@ const server = createServer(async (request, response) => {
   } catch { response.writeHead(404).end(); }
 });
 await new Promise(r => server.listen(0, "127.0.0.1", r));
+// Only the compiled editor needs WebGL and the software GPU renderer.
+const graphicsFlags = dist ? ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"] : [];
 const browser = spawn(chromePath, ["--headless=new", "--no-sandbox", "--no-first-run", "--disable-dev-shm-usage",
-  "--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"],
+  ...graphicsFlags, "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"],
   { stdio: ["ignore", "ignore", "pipe"] });
 let stderr = "", socket, sequence = 0;
 const pending = new Map(), errors = [];
@@ -65,10 +67,12 @@ async function until(expression, ms = 10000) {
 const touch = (type, points) => send("Input.dispatchTouchEvent", { type, touchPoints: points.map((point, index) => ({ id: index + 1, ...point })) });
 try {
   let port;
-  for (let n = 0; n < 150 && !port; n++) {
+  // A cold CI runner can take more than 15 seconds to start Chromium.
+  const startupDeadline = Date.now() + 30000;
+  while (!port && Date.now() < startupDeadline && browser.exitCode === null && browser.signalCode === null) {
     try { port = (await readFile(join(profile, "DevToolsActivePort"), "utf8")).split("\n")[0]; } catch { await pause(100); }
   }
-  assert(port, stderr);
+  assert(port, `Chromium did not publish its DevTools port.\n${stderr}`);
   const pages = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
   socket = new WebSocket(pages.find(page => page.type === "page").webSocketDebuggerUrl);
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
