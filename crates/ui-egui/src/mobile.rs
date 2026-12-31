@@ -23,7 +23,7 @@ fn panel(app: &mut FilmcraftApp, ui: &mut egui::Ui, kind: PanelKind, rect: Rect)
 
 /// One main panel, optionally with a live Program preview above/beside it.
 pub(crate) fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, body: Rect) {
-    if let Some(panel) = app.pending_panel_raise.take() {
+    if let Some(panel) = app.dock_focus.take() {
         app.ui.phone_panel = Some(panel);
     }
     let Some(kind) = app.ui.phone_panel else { return };

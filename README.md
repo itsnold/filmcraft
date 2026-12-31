@@ -8,9 +8,9 @@ by the ArtCraft Team. It bundles the Rust editor as WebAssembly inside a local A
 with Android file import/export and touch-adapted controls. It is not affiliated with or endorsed
 by upstream.
 
-**Source build · FilmCraft v0.20.1 · Android 0.1.2 alpha · Android 10+**
+**Source build · FilmCraft v0.21.1 · Android 0.1.3 alpha · Android 10+**
 
-Release names use **0.20.1-android.0.1.2-alpha**: the first part is the upstream FilmCraft version;
+Release names use **0.21.1-android.0.1.3-alpha**: the first part is the upstream FilmCraft version;
 the suffix identifies this fork's Android alpha version.
 
 ## Download and install
@@ -127,7 +127,7 @@ Some controls remain small or desktop-oriented.
   browser/input regressions, JVM tests, Android lint, APK checks and the shared Rust quality gate.
 - [Device acceptance checklist](docs/android.md#device-acceptance-before-a-public-release).
 - [Upstream engine/desktop README](README.upstream.md)
-- [Upstream v0.20.1 source](https://github.com/storytold/filmcraft/tree/v0.20.1)
+- [Upstream v0.21.1 source](https://github.com/storytold/filmcraft/tree/v0.21.1)
 
 Android source lives on **`android`**, not `main`. Include device model, Android/WebView versions,
 app version and reproduction steps when requesting help. Do not share private media/projects

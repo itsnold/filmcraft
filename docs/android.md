@@ -2,7 +2,7 @@
 
 ## Source and architecture
 
-FilmCraft **v0.20.1**, commit `cedf0c9bd060eb06a977d532402be2097c9ebe42`, compiled to WASM.
+FilmCraft **v0.21.1**, commit `b2853f13f27f3bafdaf96666f9c5f121bf98f7df`, compiled to WASM.
 A Java Activity supplies WebView, document pickers, insets/IME resizing and bounded exports.
 Shell/gestures derive from ECDroid commit `1e79d81ae7a329900c336ed82d4c6c7ade5129d7`
 (MIT OR Apache-2.0), adapted for FilmCraft clips/tracks. This is an owner-approved fork exception
@@ -76,7 +76,7 @@ Pending exports are not preserved across process death.
 
 Back dismisses a sheet, special mode or editor overlay first. **Save session & close** waits for
 snapshot and metadata write success, but is not an external backup. Android may interrupt background
-snapshot attempts. Package: `io.github.itsnold.fcdroid`, version **0.20.1-android.0.1.2-alpha**, code **3**.
+snapshot attempts. Package: `io.github.itsnold.fcdroid`, version **0.21.1-android.0.1.3-alpha**, code **4**.
 No storage/media permission is requested. Only the local HTTPS asset origin can access the native
 bridge; remote content is blocked. Internet permission supports the WebView stack, not a server.
 
