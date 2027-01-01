@@ -15,12 +15,12 @@ the suffix identifies this fork's Android alpha version.
 
 ## Download and install
 
-**[Latest published APK · FilmCraft v0.18.0 / Android 0.1.1 alpha](https://github.com/itsnold/filmcraft/releases/tag/v0.18.0-android.0.1.1-alpha)**
+**[Latest published APK · FilmCraft v0.21.1 / Android 0.1.3 alpha](https://github.com/itsnold/filmcraft/releases/tag/v0.21.1-android.0.1.3-alpha)**
 
-[Direct APK](https://github.com/itsnold/filmcraft/releases/download/v0.18.0-android.0.1.1-alpha/FilmCraft-0.18.0-android.0.1.1-alpha.apk)
-· [SHA256SUMS.txt](https://github.com/itsnold/filmcraft/releases/download/v0.18.0-android.0.1.1-alpha/SHA256SUMS.txt)
+[Direct APK](https://github.com/itsnold/filmcraft/releases/download/v0.21.1-android.0.1.3-alpha/FilmCraft-0.21.1-android.0.1.3-alpha.apk)
+· [SHA256SUMS.txt](https://github.com/itsnold/filmcraft/releases/download/v0.21.1-android.0.1.3-alpha/SHA256SUMS.txt)
 
-1. Open the release above and download **`FilmCraft-0.18.0-android.0.1.1-alpha.apk`** from **Assets**.
+1. Open the release above and download **`FilmCraft-0.21.1-android.0.1.3-alpha.apk`** from **Assets**.
 2. Allow installation from your browser or file manager when Android asks, then install the APK.
 3. Open **FilmCraft**. The editor is bundled in the APK; normal editing does not require a server
    or an internet connection.
